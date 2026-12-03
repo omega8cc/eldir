@@ -169,7 +169,7 @@ body {
 }
 
 body.aegir {
-  color:#444;
+  color:#171717;
   background:#fff;
   margin:0px;
   padding:0px;
@@ -203,7 +203,7 @@ h1, h2 {
   }
 
 h3, h4, h5, h6 {
-  color:#888;
+  color:#555;
   font-weight:bold;
   margin:0px 0px 5px;
   }
@@ -342,7 +342,7 @@ div#navigation ul.links {
   div#navigation ul.links li.active a,
   div#navigation ul.links li a.active {
     background:#e8e8e8;
-    color:#444;
+    color:#171717;
     }
 
 /**
@@ -403,7 +403,7 @@ div#header-region ul.tabs { clear:both; }
   div#header-region ul.tabs li a.active {
     padding:5px 15px 5px;
     background:#fff;
-    color:#444;
+    color:#171717;
     border-bottom:1px solid #fff;
     }
 
@@ -497,8 +497,9 @@ div.sidebar div.item-list li {
     border-top:1px solid #f0f0f0;
     }
 
+  /* Dark text: white on this blue is 2.6:1. */
   div.sidebar ul.menu a:hover {
-    color:#fff;
+    color:#111;
     background:#6ac;
     }
 
@@ -658,8 +659,8 @@ input.form-submit {
 }
 
 input.form-submit[disabled] {
-  color:#ddd;
-  background:#eee;
+  color:#555;
+  background:#e0e0e0;
   cursor: default;
 }
 
@@ -854,7 +855,7 @@ div.node h2 {
     }
 
 div.node div.meta {
-  color:#888;
+  color:#555;
   margin:0px 0px 10px;
   font-size:11px;
   }
@@ -1123,6 +1124,9 @@ body.aegir #page div.node div.content div.form-option {
   padding-bottom: 1.5em;
 }
 
+/* Links on the error rows' salmon: the plain link blue is 3.2:1 there. */
+tr.hosting-error a:not(.hosting-button-enabled) { color:#24476b; }
+
 /* Task buttons */
 a.hosting-button-enabled,
 .hosting-button-disabled {
@@ -1149,8 +1153,8 @@ a.hosting-button-enabled {
 }
 
 .hosting-button-disabled {
-  color:#eee;
-  background:#aaa;
+  color:#555;
+  background:#e0e0e0;
 }
 
 a.hosting-button-stop {
@@ -1223,6 +1227,9 @@ body.error-page div.page-content {
   font-size:18px;
   text-align:center;
   }
+
+/* The Features admin page: its "Checking..." label is #999 on #eee. */
+table.features a.admin-loading { color:#595959; }
 
 /* Modal frame */
 
@@ -1310,6 +1317,62 @@ span.txp-badge {
   padding: 3px 9px 4px;
   vertical-align: middle;
   white-space: nowrap;
+}
+
+/**
+ * COLOUR MODES =======================================================
+ * The Light / System / Dark switch in the header. colour-mode.js builds
+ * it once the page can show both modes; dark.css holds the dark colours.
+ */
+div#header div.eldir-mode {
+  float:right;
+  display:flex;
+  gap:2px;
+  margin:22px 0px 0px;
+  padding:3px;
+  line-height:1;
+  border-radius:18px;
+  background:#0f2a45;
+  }
+
+  div#header button.eldir-mode-btn {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    height:30px;
+    margin:0px;
+    padding:0px;
+    border:0px;
+    border-radius:50%;
+    background:transparent;
+    color:#ace;
+    cursor:pointer;
+    }
+
+  div#header button.eldir-mode-btn svg {
+    display:block;
+    width:18px;
+    height:18px;
+    }
+
+  div#header button.eldir-mode-btn:hover { background:#258; }
+
+  div#header button.eldir-mode-btn[aria-checked="true"] {
+    background:#ace;
+    color:#0f2a45;
+    }
+
+  div#header button.eldir-mode-btn:focus:not(:focus-visible) { outline:none; }
+
+  div#header button.eldir-mode-btn:focus-visible {
+    outline:2px solid #ace;
+    outline-offset:2px;
+    }
+
+/* The 44px header of narrow screens. */
+@media (max-width: 959px) {
+  div#header div.eldir-mode { margin-top:4px; }
 }
 
 /**
@@ -1430,6 +1493,13 @@ span.txp-badge {
     }
 
   div#header-region ul.tabs li a { float: none; display: inline-block; padding: 5px 10px; }
+
+  /* The footer's usage line wraps here: the band grows with it, or the
+     white text runs out of it onto the page. */
+  #footer {
+    height: auto;
+    line-height: 20px;
+    }
 
   div#header-region h1.page-title {
     font-size: 22px;

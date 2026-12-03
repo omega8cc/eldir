@@ -1,6 +1,28 @@
 <?php
 
 /**
+ * Puts the colour mode script at the top of the page head.
+ *
+ * It sets data-theme on <html> from the choice colour-mode.js keeps (light,
+ * dark, or the device's own setting) before the first paint, so a dark
+ * choice never shows a white page first. A browser without :where(), which
+ * dark.css needs, keeps the light page.
+ */
+function _eldir_colour_mode_head() {
+  $script = "(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('selector(:where(a))')))return;"
+    . "var c=null;try{c=localStorage.getItem('eldir-theme')}catch(e){}if(c!=='light'&&c!=='dark')c='system';"
+    . "var d=c==='dark'||(c==='system'&&!!window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);"
+    . "var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-theme-choice',c)})();";
+  drupal_add_html_head(array(
+    '#type' => 'html_tag',
+    '#tag' => 'script',
+    '#value' => $script,
+    // Right after the character set, before every stylesheet.
+    '#weight' => -999,
+  ), 'eldir_colour_mode');
+}
+
+/**
  * Preprocessor for theme_page().
  */
 function eldir_preprocess_page(&$variables, $hook) {
@@ -60,6 +82,9 @@ function eldir_preprocess_maintenance_page(&$variables, $hook) {
   if (empty($variables['breadcrumb'])) {
     $variables['breadcrumb'] = theme('breadcrumb', array('breadcrumb' => array(l(t('Home'), '<front>'))));
   }
+
+  // Core reads the head in template_process_maintenance_page(), after this.
+  _eldir_colour_mode_head();
 }
 
 /**
@@ -90,6 +115,9 @@ function eldir_menu_local_tasks_alter(&$data, $router_item, $root_path) {
 }
 
 function eldir_preprocess_html(&$variables, $hook) {
+  // Core reads the head in template_process_html(), after this.
+  _eldir_colour_mode_head();
+
   $node = menu_get_object();
   if (!empty($node)) {
     $type = $node->type;

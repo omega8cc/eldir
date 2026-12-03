@@ -1,0 +1,278 @@
+
+/**
+ * Dark mode for Eldir.
+ *
+ * Every rule keys on data-theme="dark" on <html>, which the head script
+ * (_eldir_colour_mode_head() in template.php) sets before the first paint
+ * and colour-mode.js changes with the switch. Wrapped in :where(), that
+ * prefix adds nothing to a selector's weight, so a rule here weighs the
+ * same as the light rule it mirrors and wins by coming later; the plain
+ * prefix, with !important, outweighs the hosting module's own !important
+ * row colours. The navy header, navigation, console and footer bands, the
+ * admin toolbar, the blue buttons and the blue table heads keep their
+ * colours in both modes.
+ *
+ * Page #121212, bands #1a1a1a, content #1e1e1e, raised boxes #262626,
+ * text #d4d4d4, links #8fb8e6: 7:1 or more wherever text sits.
+ */
+:where(html[data-theme="dark"]) {
+  color-scheme: dark;
+  }
+
+:where(html[data-theme="dark"]) body.aegir {
+  color:#d4d4d4;
+  background:#121212;
+  }
+
+:where(html[data-theme="dark"]) a { color:#8fb8e6; }
+
+/* Core's system.menus.css makes the current page's menu link black. */
+:where(html[data-theme="dark"]) li a.active { color:#fafafa; }
+
+:where(html[data-theme="dark"]) h1,
+:where(html[data-theme="dark"]) h2 { border-bottom-color:#333; }
+
+:where(html[data-theme="dark"]) h3,
+:where(html[data-theme="dark"]) h4,
+:where(html[data-theme="dark"]) h5,
+:where(html[data-theme="dark"]) h6 { color:#a3a3a3; }
+
+/* Navigation: the active main tab joins the band below it. */
+:where(html[data-theme="dark"]) div#navigation ul.links li.active a,
+:where(html[data-theme="dark"]) div#navigation ul.links li a.active {
+  background:#1a1a1a;
+  color:#fafafa;
+  }
+
+/* Header region: a flat band instead of the light grid. */
+:where(html[data-theme="dark"]) div#header-region { background:#1a1a1a; }
+
+:where(html[data-theme="dark"]) div#header-region ul.tabs li.active a,
+:where(html[data-theme="dark"]) div#header-region ul.tabs li a.active {
+  background:#1e1e1e;
+  color:#fafafa;
+  border-bottom-color:#1e1e1e;
+  }
+
+/* Page layout */
+:where(html[data-theme="dark"]) div#page { background:#121212; }
+
+:where(html[data-theme="dark"]) div#page div.limiter { background:none; }
+
+:where(html[data-theme="dark"]) div#main,
+:where(html[data-theme="dark"]) body.wide div#main {
+  background:#1e1e1e;
+  -moz-box-shadow:    0 0 5px 2px #000;
+  -webkit-box-shadow: 0 0 5px 2px #000;
+  box-shadow:         0 0 5px 2px #000;
+  }
+
+:where(html[data-theme="dark"]) #page ul.tabs {
+  border-bottom-color:#333;
+  background:#1e1e1e;
+  }
+
+/* Sidebar */
+:where(html[data-theme="dark"]) div.sidebar ul.menu li,
+:where(html[data-theme="dark"]) div.sidebar div.item-list li { background:#1e1e1e; }
+
+:where(html[data-theme="dark"]) div.sidebar ul.menu li li { border-top-color:#2a2a2a; }
+
+/* Forms */
+:where(html[data-theme="dark"]) select,
+:where(html[data-theme="dark"]) textarea,
+:where(html[data-theme="dark"]) input.form-text {
+  color:#e8e8e8;
+  border-color:#4a4a4a;
+  background-color:#161616;
+  }
+
+:where(html[data-theme="dark"]) select:focus,
+:where(html[data-theme="dark"]) textarea:focus,
+:where(html[data-theme="dark"]) input.form-text:focus {
+  background-color:#10243a;
+  border-color:#6a9fd4;
+  }
+
+/* The bulk operation and filter selects of the hosting lists. */
+:where(html[data-theme="dark"]) :is(
+  #views-form-hosting-site-list-block-sites,
+  #views-form-hosting-platform-list-page-platforms,
+  #views-form-hosting-site-list-page-sites,
+  #views-bulk-operations-form-hosting-site-list-block-client,
+  #views-bulk-operations-form-hosting-platform-list-page-platforms,
+  #views-bulk-operations-form-hosting-site-list-page-1,
+  #views-bulk-operations-form-hosting-site-list-block-1,
+  #views-bulk-operations-form-hosting-site-list-block-profile,
+  #views-exposed-form-hosting-package-list-page-packages-site
+  ) .form-select { background:#161616; }
+
+:where(html[data-theme="dark"]) input.form-submit[disabled] {
+  color:#a3a3a3;
+  background:#333;
+  }
+
+:where(html[data-theme="dark"]) form div.form-item { border-bottom-color:#333; }
+
+:where(html[data-theme="dark"]) div.form-item div.description { color:#8fb3dd; }
+
+:where(html[data-theme="dark"]) #autocomplete li {
+  background:#1e1e1e;
+  color:#d4d4d4;
+  }
+
+:where(html[data-theme="dark"]) .resizable-textarea .grippie {
+  background-color:#2c2c2c;
+  border-color:#4a4a4a;
+  }
+
+/* Fieldsets */
+:where(html[data-theme="dark"]) body.aegir fieldset { background:#262626; }
+
+:where(html[data-theme="dark"]) body.aegir fieldset.collapsible div.fieldset-wrapper div.fieldset-wrapper { background-color:#1e1e1e; }
+
+:where(html[data-theme="dark"]) body.aegir fieldset.collapsible legend a,
+html.js:where([data-theme="dark"]) body.aegir fieldset.collapsible legend a { background:#2c2c2c; }
+
+/* Vertical tabs (core's misc/vertical-tabs.css) */
+:where(html[data-theme="dark"]) div.vertical-tabs,
+:where(html[data-theme="dark"]) .vertical-tabs ul.vertical-tabs-list { border-color:#3a3a3a; }
+
+:where(html[data-theme="dark"]) .vertical-tabs ul.vertical-tabs-list li {
+  background:#262626;
+  border-color:#3a3a3a;
+  }
+
+:where(html[data-theme="dark"]) .vertical-tabs ul.vertical-tabs-list li.selected { background-color:#1e1e1e; }
+
+:where(html[data-theme="dark"]) .vertical-tabs ul.vertical-tabs-list .selected strong { color:#fafafa; }
+
+/* Nodes */
+:where(html[data-theme="dark"]) div.node { border-bottom-color:#333; }
+
+:where(html[data-theme="dark"]) div.sticky {
+  border-color:#2a3438;
+  background:#1c2428;
+  }
+
+:where(html[data-theme="dark"]) div.node div.meta { color:#a3a3a3; }
+
+:where(html[data-theme="dark"]) div.node ul.links li a { border-right-color:#333; }
+
+/* Tables: core's row and body lines, Eldir's row colours. */
+:where(html[data-theme="dark"]) tbody,
+:where(html[data-theme="dark"]) tr.even,
+:where(html[data-theme="dark"]) tr.odd { border-color:#333; }
+
+:where(html[data-theme="dark"]) table th,
+:where(html[data-theme="dark"]) table td,
+:where(html[data-theme="dark"]) table.hosting-table th,
+:where(html[data-theme="dark"]) table.hosting-table td { border-top-color:#121212; }
+
+:where(html[data-theme="dark"]) table tr.even td { background-color:#1e1e1e; }
+:where(html[data-theme="dark"]) table tr.odd td { background-color:#242424; }
+
+/* The hosting module's status rows (hosting.css, all !important). */
+html[data-theme="dark"] tr.hosting-warning,
+html[data-theme="dark"] #hosting-package-comparison td.hosting-package-missing {
+  background-color:#36310f !important;
+  }
+
+html[data-theme="dark"] tr.hosting-error,
+html[data-theme="dark"] #hosting-package-comparison td.hosting-package-downgrade {
+  background-color:#3b211c !important;
+  }
+
+html[data-theme="dark"] tr.hosting-queued,
+html[data-theme="dark"] tr.hosting-queue,
+html[data-theme="dark"] tr.hosting-processing,
+html[data-theme="dark"] tr.hosting-disable,
+html[data-theme="dark"] #hosting-package-comparison td.hosting-package-same {
+  background-color:#1c2838 !important;
+  }
+
+html[data-theme="dark"] tr.hosting-info { background-color:#222 !important; }
+
+:where(html[data-theme="dark"]) tr.hosting-error a:not(.hosting-button-enabled) { color:#8fb8e6; }
+
+html[data-theme="dark"] tr.hosting-success,
+html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
+  background-color:#1d2f1f !important;
+  }
+
+/* Node info boxes */
+:where(html[data-theme="dark"]) :is(
+  #hosting-server-info,
+  #hosting-platform-info,
+  #hosting-package-info,
+  #hosting-site-info,
+  #hosting-site-edit-info,
+  #hosting-task-info
+  ) {
+  background:#262626;
+  border-color:#333;
+  }
+
+:where(html[data-theme="dark"]) #hosting-site-edit-info div.form-item,
+:where(html[data-theme="dark"]) body.ntype-task #page div.node div#hosting-task-info div.form-item,
+:where(html[data-theme="dark"]) body.aegir #page div.node div.content div.form-item { border-bottom-color:#333; }
+
+/* Task buttons: the enabled ones keep white on blue. */
+:where(html[data-theme="dark"]) .hosting-button-disabled {
+  color:#a3a3a3;
+  background:#333;
+  }
+
+/* Core's status words (the status report's rows, a field's error); a
+   message box keeps its own light colours with its stronger rule. */
+:where(html[data-theme="dark"]) .ok { color:#9fd67a; }
+:where(html[data-theme="dark"]) .warning { color:#f0c060; }
+:where(html[data-theme="dark"]) .error { color:#ff9c80; }
+
+/* Core admin pages */
+:where(html[data-theme="dark"]) body.path-node-add dd,
+:where(html[data-theme="dark"]) dl.admin-list dd { border-bottom-color:#333; }
+
+:where(html[data-theme="dark"]) div.admin-panel {
+  border-color:#333;
+  background:#262626;
+  }
+
+:where(html[data-theme="dark"]) body.error-page div.page-content {
+  border-color:#333;
+  background:#262626;
+  }
+
+:where(html[data-theme="dark"]) .modalframe {
+  color:#d4d4d4;
+  background-color:#1e1e1e;
+  }
+
+/* The Features admin page's state labels. */
+:where(html[data-theme="dark"]) a.features-storage,
+:where(html[data-theme="dark"]) span.features-storage,
+:where(html[data-theme="dark"]) span.features-component-list span { background:#333; }
+
+:where(html[data-theme="dark"]) table.features .admin-loading,
+:where(html[data-theme="dark"]) table.features a.admin-loading,
+:where(html[data-theme="dark"]) table.features tr.disabled { color:#b0b0b0; }
+
+/* The login, password and reset pages of the betterlogin module, which a
+   panel can enable. */
+:where(html[data-theme="dark"]) #auth_box #middle_part {
+  background:#1e1e1e;
+  box-shadow:0 0 3px 1px #000;
+  }
+
+:where(html[data-theme="dark"]) #auth_box input[type="text"],
+:where(html[data-theme="dark"]) #auth_box input[type="password"] { border-color:#4a4a4a; }
+
+/* The pop-up's box (overlay-child.css); its page is transparent. Its title
+   bar is the light grid of the header region in light mode, which the dark
+   band above replaces. */
+:where(html[data-theme="dark"]) #overlay-content { background:#1e1e1e; }
+
+:where(html[data-theme="dark"]) .overlay div#header-region {
+  background-color:#262626;
+  color:#8fb8e6;
+  }

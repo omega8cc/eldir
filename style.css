@@ -1374,9 +1374,18 @@ html.js #module-filter-submit { display:flow-root; }
   /* Only where the bar is (module-filter.js marks the page). A link reached
      with Tab or a find-in-page match is scrolled to above the bar, not under
      it. The body is as tall as the window and the page overflows it, so the
-     room at the end goes under the page itself. */
-  html.eldir-module-filter-bar { scroll-padding-bottom:40px; }
-  html.eldir-module-filter-bar #page-wrapper { padding-bottom:40px; }
+     room at the end goes under the page itself. The bar is 17px of border
+     and margins around its button's 20px line, which a text-only zoom
+     enlarges as it does the root font: the room is 20px plus that line in
+     rem, never under 40px. */
+  html.eldir-module-filter-bar {
+    scroll-padding-bottom:40px;
+    scroll-padding-bottom:max(40px, 20px + 1.25rem);
+    }
+  html.eldir-module-filter-bar #page-wrapper {
+    padding-bottom:40px;
+    padding-bottom:max(40px, 20px + 1.25rem);
+    }
 
   #module-filter-tabs ul {
     width:auto;

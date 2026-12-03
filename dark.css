@@ -13,7 +13,8 @@
  * colours in both modes.
  *
  * Page #121212, bands #1a1a1a, content #1e1e1e, raised boxes #262626,
- * text #d4d4d4, links #8fb8e6: 7:1 or more wherever text sits.
+ * text #d4d4d4 at 7:1 or more wherever it sits, links #8fb8e6 at 6:1 or
+ * more (6.1:1 at the lowest, on #333).
  */
 :where(html[data-theme="dark"]) {
   color-scheme: dark;
@@ -176,6 +177,9 @@ html.js:where([data-theme="dark"]) body.aegir fieldset.collapsible legend a { ba
 
 :where(html[data-theme="dark"]) table tr.even td { background-color:#1e1e1e; }
 :where(html[data-theme="dark"]) table tr.odd td { background-color:#242424; }
+:where(html[data-theme="dark"]) table tr.drag td { background-color:#2e2b12; }
+:where(html[data-theme="dark"]) table tr.drag-previous td,
+:where(html[data-theme="dark"]) table tr.selected td { background-color:#36310f; }
 
 /* The hosting module's status rows (hosting.css, all !important). */
 html[data-theme="dark"] tr.hosting-warning,

@@ -984,6 +984,13 @@ table.hosting-table th {
  table tr.even td { background-color:#fcfcfc; }
  table tr.odd td { background-color:#f8f8f8; }
 
+/* Core's row highlights (system.theme.css): tabledrag colours the dragged and
+   the just-moved row, under these cells, and tableselect's ticked row's cells
+   lose to them. Core's colours, on the cells. */
+ table tr.drag td { background-color:#fffff0; }
+ table tr.drag-previous td { background-color:#ffd; }
+ table tr.selected td { background-color:#ffc; }
+
 #hosting-wizard-account-details,
 #hosting-wizard-account-passwd {
   float:none;

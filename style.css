@@ -1371,13 +1371,14 @@ html.js #module-filter-submit { display:flow-root; }
 
   html.js #module-filter-tabs #module-filter-submit input { margin:8px 0; }
 
-  /* Only where the bar is (module-filter.js marks the page). A link reached
-     with Tab or a find-in-page match is scrolled to above the bar, not under
-     it. The body is as tall as the window and the page overflows it, so the
-     room at the end goes under the page itself. The bar is 17px of border
-     and margins around its button's 20px line, which a text-only zoom
-     enlarges as it does the root font: the room is 20px plus that line in
-     rem, never under 40px. */
+  /* Only where the bar is (module-filter.js marks the page). Scroll padding
+     at least as tall as the bar puts what the browser scrolls into view, a
+     link reached with Tab among it, above the bar, so a focused link is
+     never wholly under it. The body is as tall as the window and the
+     page overflows it, so the room at the end goes under the page itself.
+     The bar is 17px of border and margins around its button's 20px line,
+     which a text-only zoom enlarges as it does the root font: the room is
+     20px plus that line in rem, never under 40px. */
   html.eldir-module-filter-bar {
     scroll-padding-bottom:40px;
     scroll-padding-bottom:max(40px, 20px + 1.25rem);

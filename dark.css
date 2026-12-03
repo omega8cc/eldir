@@ -325,8 +325,10 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
   border-bottom-color:#2a2a2a;
   }
 
+/* A disabled tab still takes keyboard focus, and with it the #333 focus
+   background above. */
 :where(html[data-theme="dark"]) #module-filter-tabs li.disabled a,
-:where(html[data-theme="dark"]) #module-filter-tabs li.disabled span { color:#8a8a8a; }
+:where(html[data-theme="dark"]) #module-filter-tabs li.disabled span { color:#a3a3a3; }
 
 :where(html[data-theme="dark"]) #module-filter-tabs li.suggest { background:#2c2c2c; }
 
@@ -362,6 +364,19 @@ html[data-theme="dark"] #module-filter-modules table tr.admin-package-title td {
 :where(html[data-theme="dark"]) a.features-storage,
 :where(html[data-theme="dark"]) span.features-storage,
 :where(html[data-theme="dark"]) span.features-component-list span { background:#333; }
+
+/* A state with no diff link is a span (a feature's page, the panel has no
+   Diff module): its colour rule ties with the pill above and loads earlier,
+   so each state takes its own colours back here. "Needs review" gets the
+   dark warning colours, as a link too. */
+:where(html[data-theme="dark"]) span.admin-overridden { background:#666; }
+:where(html[data-theme="dark"]) span.admin-rebuilding { background:#477; }
+:where(html[data-theme="dark"]) a.admin-needs-review:link,
+:where(html[data-theme="dark"]) a.admin-needs-review:visited,
+:where(html[data-theme="dark"]) span.admin-needs-review {
+  color:#f0c060;
+  background:#36310f;
+  }
 
 :where(html[data-theme="dark"]) table.features .admin-loading,
 :where(html[data-theme="dark"]) table.features a.admin-loading,

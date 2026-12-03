@@ -1292,6 +1292,109 @@ span.admin-missing { color:#c00; }
 
 .module-filter-no-results { color:#595959; }
 
+/* Its table: Module Filter sizes the columns in percent of a wide table, but
+   beside its tabs and the sidebar here the table is about 360px wide, so its
+   50px on/off switch ran under the module names, long machine names ran into
+   the descriptions and the Operations buttons out of the table. The control
+   columns get the widths their controls need and long words wrap. The
+   buttons' links keep core's 20px for their icons (the buttons' own 12px put
+   each icon under the first letter) and keep 4px on their right: 104px then
+   fits the longest English link title, Permissions. */
+#system-modules th.checkbox { width:52px; }
+#system-modules th.links { width:104px; }
+
+#system-modules td.name,
+#system-modules td.description { overflow-wrap:break-word; word-wrap:break-word; }
+
+#system-modules td.links .ctools-button li a {
+  padding-left:20px;
+  padding-right:4px;
+  }
+
+/* Module Filter places the table absolutely in its box, which it makes only
+   as tall as the tabs, so the page footer came up in the middle of a long
+   table, under its rows. In the flow, the box holds the table. Module
+   Filter's scroll script keeps the tabs and their Save button in view down
+   to the end of the page, where they lie over the left of the footer: the
+   footer takes no z-index, or it would hide that button. The tabs sit
+   beside the box in a float that fits its margin exactly; below 100% zoom a
+   screen rounds the float's borders up and the table, which cannot overlap
+   a float, dropped below the tabs. 3px of slack keeps it beside them. */
+#module-filter-modules table { position:relative; }
+#module-filter-tabs { margin-right:-3px; }
+
+/* Module Filter makes the box as tall as the tab list and the Save block
+   under it. While that block sat in the page its button's top margin
+   slipped out of it, though not out of the tabs' float, so the block's
+   height left out 2em of the column, and a box sized then ended short of
+   the tabs (fixed, the block holds the margin itself). The block holds the
+   margin in both. */
+html.js #module-filter-submit { display:flow-root; }
+
+/* Narrow screens: on a phone the tabs' 240px column left the table under
+   100px, so the tabs stack above it, full width and in the flow (the scroll
+   script fixes them with classes and inline positions, hence !important),
+   with a long list of packages scrolling up and down in its own box (the
+   selected tab reaches 1px past it, a join meant for the box beside it). The
+   modules box drops the height it kept for the tabs beside it, and below
+   about 360px its table scrolls sideways instead of squeezing the
+   descriptions to a few letters a line. The floating copy of the table's
+   header row (Drupal's sticky header) cannot follow that scroll and hangs
+   past the box, so here only the row itself stays, at the table's top.
+   Beside the box the scroll script keeps the Save button in view with the
+   tabs; stacked, it stayed under the list at the top of a long page, so it
+   becomes a bar at the foot of the window (the script also sets its left
+   and the tabs' bottom padding, hence !important), over the table but under
+   an open Operations list, with room kept for it under the page's end and
+   above it for whatever the browser scrolls into view. */
+@media (max-width: 959px) {
+  #module-filter-tabs {
+    float:none;
+    position:static !important;
+    margin-right:0;
+    padding-bottom:0 !important;
+    }
+
+  html.js #module-filter-tabs #module-filter-submit {
+    position:fixed !important;
+    left:0 !important;
+    right:0;
+    bottom:0;
+    z-index:100;
+    width:auto;
+    border-style:solid none none;
+    border-width:1px 0 0;
+    }
+
+  /* Its colour on a lighter selector, so dark.css's colour wins. */
+  html.js #module-filter-submit { border-top-color:#ccc; }
+
+  html.js #module-filter-tabs #module-filter-submit input { margin:8px 0; }
+
+  /* Only where the bar is (module-filter.js marks the page). A link reached
+     with Tab or a find-in-page match is scrolled to above the bar, not under
+     it. The body is as tall as the window and the page overflows it, so the
+     room at the end goes under the page itself. */
+  html.eldir-module-filter-bar { scroll-padding-bottom:40px; }
+  html.eldir-module-filter-bar #page-wrapper { padding-bottom:40px; }
+
+  #module-filter-tabs ul {
+    width:auto;
+    max-height:40vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    }
+
+  html.js #module-filter-modules {
+    margin-left:0;
+    min-height:0 !important;
+    overflow-x:auto;
+    }
+
+  #module-filter-modules table { min-width:318px; }
+  #module-filter-modules table.sticky-header { display:none; }
+}
+
 /* The blocks page: an empty region's line is #999 on white. */
 #blocks tr.region-message { color:#595959; }
 

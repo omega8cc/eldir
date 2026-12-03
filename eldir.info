@@ -8,6 +8,7 @@ stylesheets[all][] = style.css
 stylesheets[all][] = dark.css
 
 scripts[] = colour-mode.js
+scripts[] = module-filter.js
 
 stylesheets-conditional[lt IE 7][all][] = ie6.css
 

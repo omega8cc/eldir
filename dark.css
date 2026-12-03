@@ -349,7 +349,11 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
 
 html.js:where([data-theme="dark"]) #module-filter-modules { border-color:#333; }
 
-html.js:where([data-theme="dark"]) #module-filter-submit { background-color:#262626; }
+html.js:where([data-theme="dark"]) #module-filter-submit,
+html.js:where([data-theme="dark"]) #module-filter-submit.fixed {
+  background-color:#262626;
+  border-color:#333;
+  }
 
 html[data-theme="dark"] #module-filter-modules table tr.admin-package-title,
 html[data-theme="dark"] #module-filter-modules table tr.admin-package-title td { border-top-color:#333 !important; }

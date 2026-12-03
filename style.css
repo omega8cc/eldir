@@ -1228,8 +1228,69 @@ body.error-page div.page-content {
   text-align:center;
   }
 
-/* The Features admin page: its "Checking..." label is #999 on #eee. */
-table.features a.admin-loading { color:#595959; }
+/* The Features admin page: its "Checking..." label is #999 on #eee, and a
+   disabled feature's row #999 on #f8f8f8. */
+table.features .admin-loading,
+table.features a.admin-loading,
+table.features tr.disabled { color:#595959; }
+
+/* Its state labels: "Needs review" is #963 on #fe6 and "Rebuilding" white
+   on #699. */
+a.admin-needs-review:link,
+a.admin-needs-review:visited,
+span.admin-needs-review { color:#7a4d1f; }
+
+a.admin-rebuilding:link,
+a.admin-rebuilding:visited,
+span.admin-rebuilding { background:#477; }
+
+/* A feature page's "Default" label is an #eee pill with no colour of its
+   own, so in the blue table heads it took their white text. */
+table th span.admin-default.features-storage { color:#171717; }
+
+/* Its component lists and recreate form: a detected item is #68a on #def
+   and a dependency #999 on #f8f8f8. */
+table.features-diff td.diff-addedline,
+span.features-component-list .features-detected,
+#features-export-wrapper .component-detected .form-type-checkbox,
+#features-legend .fieldset-wrapper .component-detected { color:#3d5f80; }
+
+table.features-diff td.diff-deletedline,
+span.features-component-list .features-dependency { color:#595959; }
+
+/* Its conflict label: #c30 on the label's #eee is 4.48:1. */
+a.admin-conflict:link,
+a.admin-conflict:visited,
+span.admin-conflict { color:#a32900; }
+
+/* Core's red markers (a new item, a required field): #f00 is 4:1 on white. */
+.marker,
+.form-required { color:#c00; }
+
+/* The modules page: core's state words on the striped rows. */
+span.admin-enabled { color:#070; }
+span.admin-missing { color:#c00; }
+
+/* Its Module Filter tabs: a tab under the pointer turns #d5d5d5, on which
+   the link is 4.1:1 and the summary 3.9:1; a disabled tab's text is #999 on
+   #ccc, and the no-results line #888 on white. */
+#module-filter-tabs li a:hover,
+#module-filter-tabs li a:focus { color:#24476b; }
+
+#module-filter-tabs li a:hover .summary,
+#module-filter-tabs li a:focus .summary { color:#4d4d4d; }
+
+#module-filter-tabs li.disabled a,
+#module-filter-tabs li.disabled span { color:#4d4d4d; }
+
+.module-filter-no-results { color:#595959; }
+
+/* The blocks page: an empty region's line is #999 on white. */
+#blocks tr.region-message { color:#595959; }
+
+/* The block region demo: the labels sit on core's yellow, which the footer's
+   white text and the dark mode's light text cannot be read on. */
+.block-region { color:#171717; }
 
 /* Modal frame */
 

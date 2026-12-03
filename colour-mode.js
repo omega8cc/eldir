@@ -50,15 +50,23 @@
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
   }
 
+  // Core's overlay takes the page's controls out of the tab order while it
+  // is open, and on closing it removes every tabindex it did not record,
+  // these buttons' included.
+  function overlayOpen() {
+    return !!(window.Drupal && window.Drupal.overlay && window.Drupal.overlay.isOpen);
+  }
+
   function apply(choice) {
     current = choice;
     paint(choice === 'dark' || (choice === 'system' && !!media && media.matches));
     root.setAttribute('data-theme-choice', choice);
+    var behind = overlayOpen();
     var buttons = document.querySelectorAll('.eldir-mode .eldir-mode-btn');
     for (var i = 0; i < buttons.length; i++) {
       var on = buttons[i].getAttribute('data-mode') === choice;
       buttons[i].setAttribute('aria-checked', on ? 'true' : 'false');
-      buttons[i].tabIndex = on ? 0 : -1;
+      buttons[i].tabIndex = (on && !behind) ? 0 : -1;
     }
   }
 
@@ -159,6 +167,12 @@
       apply(stored());
     }
   });
+  // The overlay fires this after it has put the tab order back.
+  if (window.jQuery) {
+    window.jQuery(document).bind('drupalOverlayClose', function () {
+      apply(current);
+    });
+  }
 
   window.eldirTheme = { get: function () { return current; }, set: choose, paint: paint };
 

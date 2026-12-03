@@ -126,6 +126,11 @@
   border-color:#4a4a4a;
   }
 
+/* The account form's password strength bar and hints (user.css). */
+:where(html[data-theme="dark"]) .password-indicator { background-color:#3a3a3a; }
+
+:where(html[data-theme="dark"]) div.form-item div.password-suggestions { border-color:#4a4a4a; }
+
 /* Fieldsets */
 :where(html[data-theme="dark"]) body.aegir fieldset { background:#262626; }
 
@@ -200,6 +205,12 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
   background-color:#1d2f1f !important;
   }
 
+/* Core's status report rows (system.messages.css); they carry no odd or
+   even class, so the zebra cells above never cover them. */
+:where(html[data-theme="dark"]) table tr.ok { background-color:#1d2f1f; }
+:where(html[data-theme="dark"]) table tr.warning { background-color:#36310f; }
+:where(html[data-theme="dark"]) table tr.error { background-color:#3b211c; }
+
 /* Node info boxes */
 :where(html[data-theme="dark"]) :is(
   #hosting-server-info,
@@ -223,11 +234,30 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
   background:#333;
   }
 
-/* Core's status words (the status report's rows, a field's error); a
-   message box keeps its own light colours with its stronger rule. */
+/* Core's status words (the status report's rows, a field's error). */
 :where(html[data-theme="dark"]) .ok { color:#9fd67a; }
 :where(html[data-theme="dark"]) .warning { color:#f0c060; }
 :where(html[data-theme="dark"]) .error { color:#ff9c80; }
+
+/* Core's message boxes (system.messages.css) where a form's AJAX puts them
+   inside the page, as the site form's alias button does; the console band
+   keeps its own with its stronger rules. */
+:where(html[data-theme="dark"]) div.status {
+  color:#9fd67a;
+  background-color:#1d2f1f;
+  border-color:#4a7a2e;
+  }
+:where(html[data-theme="dark"]) div.warning {
+  color:#f0c060;
+  background-color:#36310f;
+  border-color:#8a7a1e;
+  }
+:where(html[data-theme="dark"]) div.error {
+  color:#ff9c80;
+  background-color:#3b211c;
+  border-color:#a33a1a;
+  }
+:where(html[data-theme="dark"]) div.error p.error { color:#d4d4d4; }
 
 /* Core admin pages */
 :where(html[data-theme="dark"]) body.path-node-add dd,
@@ -248,6 +278,86 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
   background-color:#1e1e1e;
   }
 
+/* Core's red markers (a new item, a required field). */
+:where(html[data-theme="dark"]) .marker,
+:where(html[data-theme="dark"]) .form-required { color:#ff9c80; }
+
+/* The blocks page and its region demo (block.css). */
+:where(html[data-theme="dark"]) #blocks tr.region-message { color:#a3a3a3; }
+
+/* The modules page (system.admin.css): a module's requirement lines and
+   their state words. */
+:where(html[data-theme="dark"]) div.admin-requirements,
+:where(html[data-theme="dark"]) div.admin-required { color:#a3a3a3; }
+
+:where(html[data-theme="dark"]) span.admin-enabled { color:#9fd67a; }
+
+:where(html[data-theme="dark"]) span.admin-disabled,
+:where(html[data-theme="dark"]) span.admin-missing { color:#ff9c80; }
+
+/* Its Module Filter tabs, list and submit bar (module_filter_tab.css,
+   dynamic_position.css, module_filter.css). */
+:where(html[data-theme="dark"]) #module-filter-tabs ul {
+  background-color:#1a1a1a;
+  border-color:#333;
+  }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li {
+  background:#262626;
+  border-top-color:#333;
+  }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li#new-tab { border-bottom-color:#333; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li a:hover,
+:where(html[data-theme="dark"]) #module-filter-tabs li a:focus {
+  color:#8fb8e6;
+  background:#333;
+  }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li a:hover .summary,
+:where(html[data-theme="dark"]) #module-filter-tabs li a:focus .summary { color:#a3a3a3; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li.disabled,
+:where(html[data-theme="dark"]) #module-filter-tabs li#new-tab.disabled {
+  background:#1e1e1e;
+  border-top-color:#2a2a2a;
+  border-bottom-color:#2a2a2a;
+  }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li.disabled a,
+:where(html[data-theme="dark"]) #module-filter-tabs li.disabled span { color:#8a8a8a; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li.suggest { background:#2c2c2c; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li a span.result-info,
+:where(html[data-theme="dark"]) #module-filter-tabs li .summary { color:#a3a3a3; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li a span.enabling { color:#9fd67a; }
+:where(html[data-theme="dark"]) #module-filter-tabs li a span.disabling { color:#ff9c80; }
+
+:where(html[data-theme="dark"]) #module-filter-tabs li.selected a,
+:where(html[data-theme="dark"]) #module-filter-tabs li.selected a:hover,
+:where(html[data-theme="dark"]) #module-filter-tabs li.selected a:focus,
+:where(html[data-theme="dark"]) #module-filter-tabs li.selected a:active { background-color:#1e1e1e; }
+
+html.js:where([data-theme="dark"]) #module-filter-modules { border-color:#333; }
+
+html.js:where([data-theme="dark"]) #module-filter-submit { background-color:#262626; }
+
+html[data-theme="dark"] #module-filter-modules table tr.admin-package-title,
+html[data-theme="dark"] #module-filter-modules table tr.admin-package-title td { border-top-color:#333 !important; }
+
+:where(html[data-theme="dark"]) #module-filter-modules table tr.admin-package-header td {
+  border-color:#333;
+  background:#2c2c2c;
+  }
+
+:where(html[data-theme="dark"]) #module-filter-modules table tr.enabling { background-color:#1d2f1f; }
+:where(html[data-theme="dark"]) #module-filter-modules table tr.disabling { background-color:#3b211c; }
+
+:where(html[data-theme="dark"]) .module-filter-no-results { color:#a3a3a3; }
+
 /* The Features admin page's state labels. */
 :where(html[data-theme="dark"]) a.features-storage,
 :where(html[data-theme="dark"]) span.features-storage,
@@ -256,6 +366,47 @@ html[data-theme="dark"] #hosting-package-comparison td.hosting-package-upgrade {
 :where(html[data-theme="dark"]) table.features .admin-loading,
 :where(html[data-theme="dark"]) table.features a.admin-loading,
 :where(html[data-theme="dark"]) table.features tr.disabled { color:#b0b0b0; }
+
+:where(html[data-theme="dark"]) table th span.admin-default.features-storage { color:#fff; }
+
+:where(html[data-theme="dark"]) div.conflicts span.admin-disabled { color:#e0a0a0; }
+
+/* A feature page's component lists and its recreate form (features.css). */
+:where(html[data-theme="dark"]) table.features-diff td.diff-addedline,
+:where(html[data-theme="dark"]) span.features-component-list .features-detected,
+:where(html[data-theme="dark"]) #features-export-wrapper .component-detected .form-type-checkbox,
+:where(html[data-theme="dark"]) #features-legend .fieldset-wrapper .component-detected {
+  color:#a9cbef;
+  background:#1d3149;
+  }
+
+:where(html[data-theme="dark"]) table.features-diff td.diff-deletedline,
+:where(html[data-theme="dark"]) span.features-component-list .features-dependency {
+  color:#a3a3a3;
+  background:#262626;
+  }
+
+:where(html[data-theme="dark"]) #features-export-wrapper .component-added .form-type-checkbox,
+:where(html[data-theme="dark"]) #features-legend .fieldset-wrapper .component-added,
+:where(html[data-theme="dark"]) #features-filter span { background:#333; }
+
+:where(html[data-theme="dark"]) #features-filter span:hover { background:#1d3149; }
+
+:where(html[data-theme="dark"]) #features-legend .fieldset-wrapper span {
+  color:#d4d4d4;
+  border-color:#4a4a4a;
+  }
+
+:where(html[data-theme="dark"]) div.features-export-list { border-color:#4a4a4a; }
+
+:where(html[data-theme="dark"]) #features-export-form .fieldset-description { color:#a3a3a3; }
+
+html[data-theme="dark"] #features-export-wrapper .features-conflict,
+html[data-theme="dark"] #features-export-wrapper .features-conflict label.option { color:#ff9c80 !important; }
+
+:where(html[data-theme="dark"]) a.admin-conflict:link,
+:where(html[data-theme="dark"]) a.admin-conflict:visited,
+:where(html[data-theme="dark"]) span.admin-conflict { color:#ff9c80; }
 
 /* The login, password and reset pages of the betterlogin module, which a
    panel can enable. */

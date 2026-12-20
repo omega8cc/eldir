@@ -1502,6 +1502,25 @@ span.txp-badge {
   white-space: nowrap;
 }
 
+/* Static copy badge: hosting_static adds this title-suffix label on the
+   platform of an account's static copies and on the site node of each copy
+   (the node classes platform-static / site-static are available for wider
+   styling). Colour = a neutral slate that belongs to no product: a copy is
+   kept, not running, beside the two blues and the gold above. */
+span.static-badge {
+  background-color: #5b6770;
+  border-radius: 9px;
+  color: #fff;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 1;
+  margin-left: 6px;
+  padding: 3px 9px 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 /**
  * COLOUR MODES =======================================================
  * The Light / System / Dark switch in the header. colour-mode.js builds
